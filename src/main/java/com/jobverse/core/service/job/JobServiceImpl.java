@@ -1,5 +1,6 @@
 package com.jobverse.core.service.job;
 
+import com.jobverse.core.dispatcher.JobDispatcher;
 import com.jobverse.core.entity.Job;
 import com.jobverse.core.mappers.job.RequestMappers;
 import com.jobverse.core.repository.job.JobsRepository;
@@ -14,13 +15,12 @@ public class JobServiceImpl implements JobService {
 //    private final JobRequestFactory jobRequestFactory;
     private final JobsRepository jobsRepository;
     private final RequestMappers requestMappers;
+    private final JobDispatcher jobDispatcher;
     @Override
     public SubmitJobResponse submitJob(CommonJobRequest commonJobRequest) {
-        //        Job save and push to dispatcher
-
-//           Job job = new Job();
         Job job = requestMappers.toJob(commonJobRequest);
-        Job _job = jobsRepository.save(job);
+//        Job _job = jobsRepository.save(job);
+//         jobDispatcher.dispatch(commonJobRequest);
         return requestMappers.toSubmitJobResponse(job);
 
 //        AbstractJobRequest request = jobRequestFactory.fromRaw(abstractJobRequest);
