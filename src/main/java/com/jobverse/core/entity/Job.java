@@ -22,12 +22,14 @@ import java.util.UUID;
 @Builder
 public class Job {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+//    @Id
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    private Long id;
 
     // Unique system-level identifier (also useful for correlation)
     @Column(name = "job_id", unique = true, nullable = false, updatable = false)
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID jobId;
 
     // To track a single user's job request

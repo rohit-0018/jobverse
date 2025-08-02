@@ -1,8 +1,8 @@
 package com.jobverse.core.service.job;
 
-import com.jobverse.shared.dto.AbstractJobRequest;
-import com.jobverse.shared.dto.JobResultDTO;
+import com.jobverse.shared.dto.CommonJobRequest;
+import com.jobverse.shared.dto.SubmitJobResponse;
 
 public interface JobService {
-    JobResultDTO submitJob(AbstractJobRequest abstractJobRequest);
+    SubmitJobResponse submitJob(CommonJobRequest commonJobRequest);
 }

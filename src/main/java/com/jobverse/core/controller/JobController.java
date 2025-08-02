@@ -1,8 +1,8 @@
 package com.jobverse.core.controller;
 
 import com.jobverse.core.service.job.JobService;
-import com.jobverse.shared.dto.AbstractJobRequest;
-import com.jobverse.shared.dto.JobResultDTO;
+import com.jobverse.shared.dto.CommonJobRequest;
+import com.jobverse.shared.dto.SubmitJobResponse;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +18,7 @@ public class JobController {
     private final JobService jobService;
 
     @PostMapping
-    public ResponseEntity<JobResultDTO> submitJob(@RequestBody @Valid AbstractJobRequest jobRequest) {
+    public ResponseEntity<SubmitJobResponse> submitJob(@RequestBody @Valid CommonJobRequest jobRequest) {
         return ResponseEntity.ok(jobService.submitJob(jobRequest));
     }
 }
