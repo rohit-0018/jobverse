@@ -15,7 +15,7 @@ public class CommonJobRequest {
     protected JobType jobType;
     protected String requestedBy;
     protected Instant requestedAt;
-    protected Integer priority;
+    protected Boolean priority;
     protected Instant scheduledAt;
     protected JsonNode payload;
 }

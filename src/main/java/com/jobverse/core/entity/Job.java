@@ -45,7 +45,7 @@ public class Job {
     private JobStatus status;
 
     @Column(name = "priority")
-    private Integer priority;
+    private Boolean priority;
 
     @Column(name = "scheduled_at")
     private LocalDateTime scheduledAt;
